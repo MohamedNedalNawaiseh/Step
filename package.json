@@ -1,0 +1,30 @@
+{
+  "name": "cura-healthcare-tests",
+  "version": "1.0.0",
+  "description": "Playwright automation tests for CURA Healthcare Service",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:auth": "playwright test tests/auth.spec.js",
+    "test:appointment": "playwright test tests/appointment.spec.js",
+    "test:all": "playwright test --reporter=list",
+    "kimi:status": "curl -s http://127.0.0.1:10086/command -X POST -H 'Content-Type: application/json' -d '{\"action\":\"status\"}'"
+  },
+  "keywords": ["playwright", "automation", "testing", "cura", "healthcare"],
+  "author": "QA Engineer",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.42.0",
+    "@axe-core/playwright": "^4.8.0",
+    "exceljs": "^4.4.0",
+    "allure-playwright": "^3.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.0"
+  }
+}
